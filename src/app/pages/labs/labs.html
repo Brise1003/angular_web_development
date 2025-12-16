@@ -1,0 +1,65 @@
+<div class="container">
+  <h1>Hola, este es mi primer proyecto</h1>
+  <h2>{{ welcome }}</h2>
+
+  <ul>
+    @for (task of tasks(); track $index){
+    <li>{{ task }}</li>
+    }
+  </ul>
+  <hr>
+  <h2>{{ 'Hola'.repeat(4) }}</h2>
+  <p> La suma de 3 + 3 es {{ 3 + 3 }}</p>
+  <p>Hola soy {{ name() }} y tengo {{ age }} años.</p>
+  <hr>
+  <img [src]="person().avatar" alt="">
+  <input type="number" [value]="person().age">
+  <button [disabled]="disabled">Click me</button>
+
+  <p> Person: {{ person().name }} </p>
+  <hr>
+  <button (click)="clickHandler()">click me</button>
+  <hr>
+  <button (dblclick)="clickHandler()">double click</button>
+  <hr>
+  <p>(change)</p>
+  <input type="number" [value]="person().age" (change)="changeHandler( $event )">
+  <hr>
+  <p>(change)</p>
+  <input type="text" [value]="person().name" (change)="changeHandler( $event )">
+  <hr>
+  <p>(keydown)</p>
+  <input type="text" [value]="person().name" (keypress)="keydownHandler( $event )">
+  <hr />
+  <ul>
+    <p> total: {{ tasks().length }}</p>
+    @for (task of tasks(); track $index){
+    <li>{{ $index }} {{ task }}</li>
+    }
+  </ul>
+  <h1>
+    Signals
+    <input type="text" [value]="name()" (change)="changeHandler( $event )">
+  </h1>
+  <hr>
+  <input type="number" [value]="person().age" (change)="changeAge( $event )">
+  <div *ngIf="person().name == 'Francisco' && person().age >= 18; else miBlock ">
+    Soy Francisco y soy mayor de edad.
+  </div>
+  <ng-template #miBlock>
+    soy menor de edad o no soy Francisco.
+  </ng-template>
+  <hr>
+  <input type="text" [value]="person().name" (change)="changeName( $event )">
+  @switch( person().name ) {
+    @case('nicolas'){
+      <p>Yo soy nicolas</p>
+    }
+    @case('Francisco'){
+      <p>Yo soy Francisco</p>
+    }
+    @case('Ana'){
+      <p>Yo soy Ana</p>
+    }
+  }
+</div>
