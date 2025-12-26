@@ -1,10 +1,11 @@
 import { Component, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-labs',
-  imports: [ CommonModule],
+  imports: [ CommonModule, ReactiveFormsModule],
   templateUrl: './labs.html',
   styleUrl: './labs.css',
 })
@@ -66,4 +67,12 @@ export class Labs {
     }
      );
   }
+
+  constructor(){
+    this.colorCtrl.valueChanges.subscribe( value => { console.log( value )});
+  }
+
+  colorCtrl = new FormControl(
+
+  );
 }

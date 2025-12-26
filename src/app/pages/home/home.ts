@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
@@ -14,4 +15,19 @@ export class Home {
     'Crear compomponentes',
     'Instalar componentes'
   ]);
+
+  addTask( title: string ){
+    const newTask = {
+      id: Date.now(),
+      title,
+      completed: false,
+    };
+    this.tasks.update( (tasks) => [...tasks, newTask] );
+  }
+
+  removeTask( index: number ){
+    this.tasks.update((task) => task.filter((task, position) => position !== index ));
+  }
+
+
 }
